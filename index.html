@@ -1191,7 +1191,7 @@ function render(){
     <div class="authors">${esc(p.autores.join(' · '))}</div>
     ${p.estacao?`<div class="stn">${esc(p.estacao)}</div>`:''}${p.origem&&p.origem!=='New in Sprint 2'?`<div class="orig">Sprint 1 project, improved in Sprint 2</div>`:''}
     <p class="res">${esc(p.s2?p.resumo:p.resumo)}</p>
-    <div class="mlab">Progress estimated</div><div class="mini" aria-label="Stage ${p.etapa} of 4">${ETAPA_SHORT.map((s,i)=>`<span class="ms ${i+1<p.etapa?'on':i+1===p.etapa?'cur':''}">${s}</span>`).join('')}</div>${p.tools&&p.tools.length?`<div class="tl">Tools: ${esc(p.tools.slice(0,5).join(' · '))}${p.tools.length>5?' …':''}</div>`:''}</button>`).join('')
+    <div class="mlab">Progress estimated</div><div class="mini" aria-label="Stage ${p.etapa} of 4">${ETAPA_SHORT.map((s,i)=>`<span class="ms ${i+1<p.etapa?'on':i+1===p.etapa?'cur':''}">${s}</span>`).join('')}</div></button>`).join('')
    :`<div class="empty">No project matches this combination. Remove a filter or clear the search.</div>`;
 }
 function prog(p){return `<ol class="prog">${ETAPA_SHORT.map((s,i)=>`<li class="${i+1<p.etapa?'done':i+1===p.etapa?'now':''}"><span class="dot">${i+1}</span><span class="lab">${s}</span></li>`).join('')}</ol><p class="pnote">${p.estacao?'Marked Finished / Published because the project presents on Dec 7. ':''}${p.semPRD?'Estimated without a PRD, from the dashboard data only.':'Otherwise estimated from the latest PRD or Product Brief; the project may have moved on since.'}</p>`}
@@ -1214,7 +1214,7 @@ function open_(n){
      <div><dt>Audience</dt><dd>${esc(p.publico)}</dd></div>
    </dl>
    ${p.estacao&&p.estNota?`<div class="note"><b>Dec 7 presentation.</b> ${esc(p.estNota)}</div>`:''}
-   ${p.ev?`<h4>Final PRD (Sprint 2)</h4><div class="new2"><p>${esc(p.ev.nota)}</p><div class="tags" style="margin-top:6px"><span class="tag">Went deeper: ${p.ev.aprofundou}</span><span class="tag">New tool: ${p.ev.ferrNova}</span><span class="tag">Integrated a service: ${p.ev.integrou}</span><span class="tag">AI broader: ${p.ev.iaMais}</span></div>${p.ev.novas.length?`<p class="pnote">Tools newly named in the Final PRD: ${esc(p.ev.novas.join(', '))}</p>`:''}<p class="pnote">Compared with the Version 1 Product Brief of Nov 16.</p></div>`:''}
+   
    <h4>Progress estimated</h4>${prog(p)}<button type="button" class="link" data-guide="etapa">What do the stages mean?</button>
    ${p.s2?`<h4>What's new in Sprint 2</h4><div class="new2"><p><b>${esc(p.s2.nome)}.</b> ${esc(p.s2.resumo)}</p>${p.s2.escopo&&p.s2.escopo.length?`<ul>${p.s2.escopo.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<p class="pnote">${esc(p.s2.nota)}</p></div>`:''}
    <h4>${p.s2?'About the project (Sprint 1)':'About the project'}</h4><p>${esc(p.resumo)}</p>
